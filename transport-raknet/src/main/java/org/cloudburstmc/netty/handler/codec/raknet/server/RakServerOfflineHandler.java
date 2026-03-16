@@ -196,7 +196,7 @@ public class RakServerOfflineHandler extends AdvancedChannelInboundHandler<Datag
         // Skip already verified magic
         buffer.skipBytes(magicBuf.readableBytes());
 
-        boolean expectCookie = mode != RakServerCookieMode.OFF && mode != RakServerCookieMode.INVALID;
+        boolean expectCookie = config.getCookieMode() != RakServerCookieMode.INVALID;
         int cookie = 0;
         if (expectCookie) {
             cookie = buffer.readInt();
